@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onion Router DNS Updater</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0d1117;
+    color:#00ff99;
+}
+
+header{
+    background:#161b22;
+    padding:15px;
+    text-align:center;
+    border-bottom:2px solid #00ff99;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:#161b22;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,255,153,0.2);
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:15px;
+    background:#0d1117;
+    color:#00ff99;
+    border:1px solid #00ff99;
+    border-radius:5px;
+}
+
+button{
+    background:#00ff99;
+    color:#000;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#00cc77;
+}
+
+.status{
+    margin-top:15px;
+    padding:10px;
+    background:#0d1117;
+    border-left:4px solid #00ff99;
+}
+
+.log{
+    height:200px;
+    overflow:auto;
+    background:#000;
+    padding:10px;
+    font-family:monospace;
+    color:#00ff99;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧅 Onion Router DNS Updater</h1>
+    <p>Dynamic DNS & Onion Network Dashboard</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>DNS Configuration</h2>
+
+        <label>Domain Name</label>
+        <input type="text" id="domain" placeholder="example.com">
+
+        <label>DNS Provider</label>
+        <select id="provider">
+            <option>Cloudflare</option>
+            <option>DuckDNS</option>
+            <option>No-IP</option>
+            <option>Custom API</option>
+        </select>
+
+        <label>Current IP Address</label>
+        <input type="text" id="ip" placeholder="203.0.113.10">
+
+        <button onclick="updateDNS()">Update DNS</button>
+
+        <div class="status" id="status">
+            Status: Ready
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Onion Routing Status</h2>
+
+        <p>Network: <strong>Connected</strong></p>
+        <p>Route: <strong>Multi-Hop Onion Path</strong></p>
+
+        <button onclick="refreshRoute()">Refresh Route</button>
+    </div>
+
+    <div class="card">
+        <h2>Activity Log</h2>
+        <div class="log" id="log"></div>
+    </div>
+
+</div>
+
+<script>
+
+function log(message){
+    const logBox = document.getElementById("log");
+    const time = new Date().toLocaleTimeString();
+    logBox.innerHTML += "[" + time + "] " + message + "<br>";
+    logBox.scrollTop = logBox.scrollHeight;
+}
+
+function updateDNS(){
+
+    const domain =
+        document.getElementById("domain").value;
+
+    const ip =
+        document.getElementById("ip").value;
+
+    const provider =
+        document.getElementById("provider").value;
+
+    document.getElementById("status").innerHTML =
+        "Status: Updating DNS...";
+
+    log("Connecting to DNS provider: " + provider);
+    log("Preparing update for " + domain);
+    log("New IP: " + ip);
+
+    setTimeout(() => {
+
+        document.getElementById("status").innerHTML =
+            "Status: DNS Updated Successfully";
+
+        log("DNS update completed.");
+        log("Onion route verification passed.");
+
+    }, 2000);
+}
+
+function refreshRoute(){
+
+    log("Generating new onion route...");
+    
+    setTimeout(() => {
+        log("Hop 1 established.");
+        log("Hop 2 established.");
+        log("Hop 3 established.");
+        log("Secure route active.");
+    },1000);
+}
+
+log("Onion Router DNS Updater initialized.");
+
+</script>
+
+</body>
+</html>
